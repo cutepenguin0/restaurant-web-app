@@ -1,0 +1,80 @@
+[{
+  "_id": {
+    "$oid": "664203771c012251b6ed9966"
+  },
+  "username": "mirkoKonobar",
+  "password": "f551645af644a4213796c5b538bab69a8f8b90e36d40728d02a6b075ce4f7cea6ddf495f44550869b57f381bb16154b4cefd50fee58ba7e5f26f4c9c8a68fa8a",
+  "restaurant_id": {
+    "$oid": "668657012cc0596da8c867b0"
+  },
+  "name": "Mirko",
+  "surname": "Markovic",
+  "email": "milosdjordje@gmail.com",
+  "phone": "0634300321",
+  "photo": "mirkoKonobar_slika.png",
+  "gender": "M",
+  "status": "approved",
+  "safety_answer": "Tamara",
+  "safety_question": "Kako ti se zove majka?",
+  "address": "Bulevar kralja Aleksandra 4"
+},
+{
+  "_id": {
+    "$oid": "665748be61b8f9db6fecb829"
+  },
+  "username": "jocaKonobar",
+  "password": "f551645af644a4213796c5b538bab69a8f8b90e36d40728d02a6b075ce4f7cea6ddf495f44550869b57f381bb16154b4cefd50fee58ba7e5f26f4c9c8a68fa8a",
+  "restaurant_id": {
+    "$oid": "668657012cc0596da8c867b0"
+  },
+  "name": "Jovan",
+  "surname": "Mladenovic",
+  "email": "jocke00m@gmail.com",
+  "phone": "0634300321",
+  "photo": "",
+  "gender": "M",
+  "status": "approved",
+  "safety_answer": "Luka",
+  "safety_question": "Kako ti se zove najbolji prijatelj iz detinjstva",
+  "address": "Omladinskih Brigada 3"
+},
+{
+  "_id": {
+    "$oid": "667becb709199c99542c496f"
+  },
+  "username": "janaKonobar",
+  "password": "f551645af644a4213796c5b538bab69a8f8b90e36d40728d02a6b075ce4f7cea6ddf495f44550869b57f381bb16154b4cefd50fee58ba7e5f26f4c9c8a68fa8a",
+  "restaurant_id": {
+    "$oid": "66899046e0fdbe23536292cb"
+  },
+  "name": "Jana",
+  "surname": "Jovanovic",
+  "email": "janajov@gmail.com",
+  "phone": "0610404003",
+  "photo": "",
+  "status": "approved",
+  "address": "Kralja Petra 16",
+  "safety_question": "Kako Vam se zove majka?",
+  "safety_answer": "Tamara",
+  "gender": "F"
+},
+{
+  "_id": {
+    "$oid": "6689809052b5b2a7d9f7484c"
+  },
+  "username": "milosKonobar",
+  "password": "f551645af644a4213796c5b538bab69a8f8b90e36d40728d02a6b075ce4f7cea6ddf495f44550869b57f381bb16154b4cefd50fee58ba7e5f26f4c9c8a68fa8a",
+  "restaurant_id": {
+    "$oid": "668990cbe0fdbe23536292cc"
+  },
+  "name": "Milos",
+  "surname": "Tomasevic",
+  "email": "milotoma1@yahoo.com",
+  "phone": "06181433093",
+  "photo": "miloTomaKonobar_profile.png",
+  "status": "approved",
+  "address": "Takovska 3",
+  "safety_question": "Kako Vam se zove najbolji prijatelj?",
+  "safety_answer": "Pera",
+  "gender": "M"
+}]

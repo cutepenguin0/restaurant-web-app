@@ -1,0 +1,145 @@
+[{
+  "_id": {
+    "$oid": "6641f9e41c012251b6ed995b"
+  },
+  "username": "sara",
+  "password": "f551645af644a4213796c5b538bab69a8f8b90e36d40728d02a6b075ce4f7cea6ddf495f44550869b57f381bb16154b4cefd50fee58ba7e5f26f4c9c8a68fa8a",
+  "safety_question": "Kako ti se zove pas?",
+  "safety_answer": "Misko",
+  "name": "Sara",
+  "surname": "Petrovic",
+  "gender": "F",
+  "address": "Takovska 10",
+  "phone": "0618147985",
+  "email": "sarapetro@gmail.com",
+  "number_of_unfulfilled_reservations": 1,
+  "account_status": "approved",
+  "card_number": {
+    "$numberLong": "3545435342321"
+  },
+  "photo": "sara_defaultImage.jpg"
+},
+{
+  "_id": {
+    "$oid": "6641fa201c012251b6ed995c"
+  },
+  "username": "petar002",
+  "password": "f551645af644a4213796c5b538bab69a8f8b90e36d40728d02a6b075ce4f7cea6ddf495f44550869b57f381bb16154b4cefd50fee58ba7e5f26f4c9c8a68fa8a",
+  "safety_question": "Kako ti se zove pas?",
+  "safety_answer": "Toti",
+  "name": "Petar",
+  "surname": "Miskovic",
+  "gender": "M",
+  "address": "Bulevar kralja Aleksandra 10",
+  "phone": "0615450075",
+  "email": "petarm@gmail.com",
+  "number_of_unfulfilled_reservations": 0,
+  "account_status": "deactivated",
+  "card_number": {
+    "$numberLong": "300900085421"
+  },
+  "photo": ""
+},
+{
+  "_id": {
+    "$oid": "6641faae1c012251b6ed995d"
+  },
+  "username": "jeja003",
+  "password": "f551645af644a4213796c5b538bab69a8f8b90e36d40728d02a6b075ce4f7cea6ddf495f44550869b57f381bb16154b4cefd50fee58ba7e5f26f4c9c8a68fa8a",
+  "safety_question": "Kako ti se zove majka?",
+  "safety_answer": "Marija",
+  "name": "Jelena",
+  "surname": "Jovankovic",
+  "gender": "F",
+  "address": "Takovska 40",
+  "phone": "0613233021",
+  "email": "jelenajojo@gmail.com",
+  "number_of_unfulfilled_reservations": 0,
+  "account_status": "approved",
+  "card_number": {
+    "$numberLong": "434432105003"
+  },
+  "photo": ""
+},
+{
+  "_id": {
+    "$oid": "66423bdfc9a820a9b6c2888b"
+  },
+  "username": "micam",
+  "password": "f551645af644a4213796c5b538bab69a8f8b90e36d40728d02a6b075ce4f7cea6ddf495f44550869b57f381bb16154b4cefd50fee58ba7e5f26f4c9c8a68fa8a",
+  "safety_question": "Kako Vam se zvao prvi ljubimac?",
+  "safety_answer": "zika",
+  "name": "Milica",
+  "surname": "Markovic",
+  "gender": "F",
+  "address": "Takovska 10",
+  "phone": "0619104322",
+  "email": "mica@gmail.com",
+  "photo": "micam_slika.png",
+  "card_number": 312432156,
+  "number_of_unfulfilled_reservations": 0,
+  "account_status": "deactivated"
+},
+{
+  "_id": {
+    "$oid": "66859d938405f0690e580a08"
+  },
+  "username": "joca",
+  "password": "1f4e62b934a5477461043a23b5621262d024cd915f951f3d98f5fabdafbd0a32677f4ace1873aa874b832f51a7f37f8b17bf2c25802320acb3f6c445941a95f4",
+  "safety_question": "Kako Vam se zvao prvi ljubimac?",
+  "safety_answer": "Misa",
+  "name": "Jovan",
+  "surname": "Petrovic",
+  "gender": "M",
+  "address": "Krunska 2",
+  "phone": "0615500147",
+  "email": "jovan@gmail.com",
+  "photo": "",
+  "card_number": {
+    "$numberLong": "35499310231"
+  },
+  "number_of_unfulfilled_reservations": 0,
+  "account_status": "approved"
+},
+{
+  "_id": {
+    "$oid": "66897fd052b5b2a7d9f74832"
+  },
+  "username": "miloToma",
+  "password": "f551645af644a4213796c5b538bab69a8f8b90e36d40728d02a6b075ce4f7cea6ddf495f44550869b57f381bb16154b4cefd50fee58ba7e5f26f4c9c8a68fa8a",
+  "safety_question": "Kako Vam se zove najbolji prijatelj?",
+  "safety_answer": "Pera",
+  "name": "Milos",
+  "surname": "Tomasevic",
+  "gender": "M",
+  "address": "Takovska 3",
+  "phone": "06181433090",
+  "email": "milotoma@yahoo.com",
+  "photo": "miloToma_profile.png",
+  "card_number": {
+    "$numberLong": "2331543221"
+  },
+  "number_of_unfulfilled_reservations": 0,
+  "account_status": "approved"
+},
+{
+  "_id": {
+    "$oid": "6689c51c67b64f8d962c8480"
+  },
+  "username": "marijaGost",
+  "password": "f551645af644a4213796c5b538bab69a8f8b90e36d40728d02a6b075ce4f7cea6ddf495f44550869b57f381bb16154b4cefd50fee58ba7e5f26f4c9c8a68fa8a",
+  "safety_question": "Kako Vam se zvao prvi ljubimac?",
+  "safety_answer": "Pera",
+  "name": "Marija",
+  "surname": "Popovic",
+  "gender": "F",
+  "address": "Takovska 3",
+  "phone": "06181433090",
+  "email": "marija@gmail.com",
+  "photo": "marijaGost_profile.png",
+  "card_number": {
+    "$numberLong": "35499310231"
+  },
+  "number_of_unfulfilled_reservations": 0,
+  "account_status": "approved"
+}]

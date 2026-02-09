@@ -1,0 +1,17 @@
+.jumbotron {
+  background-image:  url('/assets/images/background.jpg');
+  background-size: cover;
+  background-position: center;
+  color: black;
+  height: 100vh;
+  margin-bottom: 0;
+}
+
+.jumbotron .container {
+  padding-top: 30vh;
+  padding-bottom: 20vh;
+}
+
+.navbar{
+  background-color:  rgba(122, 168, 252);
+}

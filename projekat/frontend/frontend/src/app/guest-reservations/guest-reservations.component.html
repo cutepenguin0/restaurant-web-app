@@ -1,0 +1,104 @@
+<body>
+  <div class="container-fluid">
+    <div class="row flex-nowrap">
+      <div class="bg-dark col-auto col-md-4 col-lg-3 min-vh-100 d-flex flex-column justify-content-between">
+        <div class="bg-dark p-2">
+
+          <ul class="nav nav-pills flex-column mt-4">
+            <li class="nav-item">
+              <a routerLink="/guest-pocetna" class="nav-link text-white">
+                <i class="fa-solid fa-user gauge fa-lg"></i><span class="fs-4 ms-3 d-none d-sm-inline">Profil</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/guest-restaurants" class="nav-link text-white">
+                <i class="fa-solid fa-utensils fa-lg"></i><span class="fs-4 ms-3 d-none d-sm-inline">Restorani</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/guest-reservations" class="nav-link text-white">
+                <i class="fa-solid fa-folder fa-lg" aria-hidden="true"></i><span
+                  class="fs-4 ms-3 d-none d-sm-inline">Rezervacije</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/guest-delivery" class="nav-link text-white">
+                <i class=" fa-solid fa-car-side fa-lg"></i><span class="fs-4 ms-3 d-none d-sm-inline">Dostava
+                  hrane</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white">
+                <i class="fa-solid fa-person-walking fa-lg"></i>
+                <span class="fs-4 ms-3 d-none d-sm-inline" (click)="logout()">Izlogujte se</span>
+              </a>
+
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4 text-center">
+
+          <h2>Aktuelne rezervacije </h2>
+          <table class="table table-striped">
+            <thead class="thead-dark">
+              <tr>
+                <th scope="col">Datum</th>
+                <th scope="col">Vreme</th>
+                <th scope="col">Ime restorana</th>
+                <th scope="col">Adresa</th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let r of activeReservations">
+                <td>{{r.date_time_start | date: 'dd.MM.yyyy'}}</td>
+                <td>{{ r.date_time_start | date: 'HH:mm' }}</td>
+                <td>{{r.restaurant_id?.name}}</td>
+                <td>{{r.restaurant_id?.address}}</td>
+                <td>
+                  <button *ngIf="isWithin45Minutes(r.date_time_start)" (click)="cancelReservation(r)">Otkazi
+                    rezervaciju</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>Istekle rezervacije </h2>
+          <table class="table table-striped">
+            <thead class="thead-dark">
+              <tr>
+                <th scope="col">Datum</th>
+                <th scope="col">Restoran</th>
+                <th scope="col">Vaš komentar i ocena</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let r of expiredReservations">
+
+                <td>
+                  {{ r.date_time_start | date: 'dd.MM.yyyy' }}
+                </td>
+                <td>
+                  {{ r.restaurant_id?.name }}
+                </td>
+                <td>
+                  <div *ngIf="r.optional_comment !== '' && r.optional_grade !=0">
+                    {{ r.optional_comment }} ({{ r.optional_grade }})
+                  </div>
+                  <div *ngIf=" r.status !='cancelled' && r.optional_comment == '' && r.optional_grade == 0 ">
+                    <button type="button" (click)="submitComment(r)">Submit</button>
+                  </div>
+                  <div *ngIf="r.status =='cancelled'">
+                    Otkazana rezervacija.
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+        </div>
+
+    </div>
+  </div>
+</body>

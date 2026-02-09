@@ -1,0 +1,224 @@
+[{
+  "_id": {
+    "$oid": "668657012cc0596da8c867b0"
+  },
+  "name": "Super wok",
+  "address": "Bulevar kralja Aleksandra",
+  "restaurant_description": "Restoran sa bastom",
+  "phone": "0645430663",
+  "working_hours": [
+    "08:00-17:00",
+    "08:00-17:00",
+    "08:00-17:00",
+    "08:00-17:00",
+    "08:00-17:00",
+    "08:00-17:00",
+    "08:00-17:00"
+  ],
+  "type": "kineski restoran",
+  "tables": [
+    {
+      "table_number": 1,
+      "capacity": 4
+    },
+    {
+      "table_number": 2,
+      "capacity": 3
+    },
+    {
+      "table_number": 3,
+      "capacity": 5
+    },
+    {
+      "capacity": 3,
+      "table_number": 4
+    }
+  ],
+  "menu": [
+    {
+      "food_name": "Kineska sa piletinom",
+      "price": 500,
+      "picture": "superwok_kineska.jpg",
+      "ingredients": [
+        "nudle",
+        "piletina",
+        "kupus",
+        "sargarepa"
+      ]
+    },
+    {
+      "food_name": "Prolecne rolnice",
+      "price": 400,
+      "picture": "superwok_rolnice.jpg",
+      "ingredients": [
+        "kore",
+        "piletina",
+        "kupus",
+        "sargarepa"
+      ]
+    }
+  ],
+  "waiters_username": [
+    {
+      "$oid": "664203771c012251b6ed9966"
+    },
+    {
+      "$oid": "665748be61b8f9db6fecb829"
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "66899046e0fdbe23536292cb"
+  },
+  "working_hours": [
+    "08:00-20:00",
+    "08:00-20:00",
+    "08:00-20:00",
+    "08:00-20:00",
+    "08:00-20:00",
+    "08:00-20:00",
+    "08:00-20:00"
+  ],
+  "waiters_username": [
+    {
+      "$oid": "667becb709199c99542c496f"
+    }
+  ],
+  "menu": [
+    {
+      "food_name": "maki rolnice",
+      "price": 700,
+      "picture": "sushiBar_maki.jpg",
+      "ingredients": [
+        "pirinac",
+        "avokado",
+        "losos",
+        "alga"
+      ]
+    },
+    {
+      "food_name": "crunchy rolnice",
+      "price": 700,
+      "picture": "sushiBar_crunchy.png",
+      "ingredients": [
+        "pirinac",
+        "avokado",
+        "luk",
+        "kraba"
+      ]
+    },
+    {
+      "food_name": "prolecne rolnice",
+      "price": 700,
+      "picture": "sushiBar_rolnice.jpg",
+      "ingredients": [
+        "sargarepa",
+        "kupus",
+        "kore"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "table_number": 1,
+      "capacity": 2
+    },
+    {
+      "table_number": 2,
+      "capacity": 2
+    },
+    {
+      "table_number": 3,
+      "capacity": 2
+    },
+    {
+      "table_number": 4,
+      "capacity": 3
+    },
+    {
+      "table_number": 5,
+      "capacity": 4
+    },
+    {
+      "table_number": 6,
+      "capacity": 5
+    }
+  ],
+  "name": "Sushi bar",
+  "address": "Krunska 1",
+  "type": "Japanski restoran",
+  "phone": "0645400332",
+  "restaurant_description": "Probajte nase neobicne rolnice"
+},
+{
+  "_id": {
+    "$oid": "668990cbe0fdbe23536292cc"
+  },
+  "working_hours": [
+    "08:00-20:00",
+    "08:00-20:00",
+    "08:00-20:00",
+    "08:00-20:00",
+    "08:00-20:00",
+    "08:00-20:00",
+    "08:00-20:00"
+  ],
+  "waiters_username": [
+    {
+      "$oid": "6689809052b5b2a7d9f7484c"
+    }
+  ],
+  "menu": [
+    {
+      "food_name": "Pileca supa",
+      "price": 400,
+      "picture": "Serpe_pilecaSupa.png",
+      "ingredients": [
+        "sargarepa",
+        "piletina",
+        "krompir"
+      ]
+    },
+    {
+      "food_name": "Sarma",
+      "price": 1000,
+      "picture": "Serpe_sarma.png",
+      "ingredients": [
+        "kiseli kupus",
+        "svinjsko meso"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "table_number": 1,
+      "capacity": 2
+    },
+    {
+      "table_number": 2,
+      "capacity": 2
+    },
+    {
+      "table_number": 3,
+      "capacity": 3
+    },
+    {
+      "table_number": 4,
+      "capacity": 4
+    },
+    {
+      "table_number": 5,
+      "capacity": 4
+    },
+    {
+      "table_number": 6,
+      "capacity": 2
+    }
+  ],
+  "name": "Serpe i lonci",
+  "address": "Krunska 1",
+  "type": "Kuvana hrana",
+  "phone": "0645400332",
+  "restaurant_description": "Domaca hrana, koju ste navikli da jedete"
+}]

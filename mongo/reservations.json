@@ -1,0 +1,240 @@
+[{
+  "_id": {
+    "$oid": "664a4e8e2627afedc7b21292"
+  },
+  "date_time_start": {
+    "$date": "2024-06-22T20:00:00.000Z"
+  },
+  "date_time_end": {
+    "$date": "2024-05-16T16:00:00.000Z"
+  },
+  "number_of_people": 4,
+  "additional_description": "",
+  "waiter_id": {
+    "$oid": "664203771c012251b6ed9966"
+  },
+  "restaurant_id": {
+    "$oid": "668657012cc0596da8c867b0"
+  },
+  "status": "confirmed",
+  "guest_has_arrived": true,
+  "optional_comment": "Lepo vece",
+  "optional_grade": 4,
+  "table_num": 3,
+  "guest_id": {
+    "$oid": "6641f9e41c012251b6ed995b"
+  }
+},
+{
+  "_id": {
+    "$oid": "66869b3c28c57a86d6335954"
+  },
+  "date_time_start": {
+    "$date": "2024-07-05T10:00:00.000Z"
+  },
+  "date_time_end": {
+    "$date": "2024-07-05T13:00:00.000Z"
+  },
+  "number_of_people": 2,
+  "additional_description": "",
+  "restaurant_id": {
+    "$oid": "668657012cc0596da8c867b0"
+  },
+  "guest_id": {
+    "$oid": "6641f9e41c012251b6ed995b"
+  },
+  "status": "confirmed",
+  "table_num": 1,
+  "waiter_id": {
+    "$oid": "664203771c012251b6ed9966"
+  },
+  "guest_has_arrived": true,
+  "optional_comment": "",
+  "optional_grade": 0
+},
+{
+  "_id": {
+    "$oid": "6689c95fb73e7a82eea80bd7"
+  },
+  "date_time_start": {
+    "$date": "2024-07-05T15:15:00.000Z"
+  },
+  "date_time_end": {
+    "$date": "2024-07-05T18:15:00.000Z"
+  },
+  "number_of_people": 2,
+  "additional_description": "",
+  "restaurant_id": {
+    "$oid": "66899046e0fdbe23536292cb"
+  },
+  "guest_id": {
+    "$oid": "6689c51c67b64f8d962c8480"
+  },
+  "status": "confirmed",
+  "optional_comment": "Ponovo bih dosla",
+  "optional_grade": 2,
+  "table_num": 3,
+  "waiter_id": {
+    "$oid": "667becb709199c99542c496f"
+  },
+  "guest_has_arrived": true
+},
+{
+  "_id": {
+    "$oid": "6689dfbbe0fdbe235362931b"
+  },
+  "date_time_start": {
+    "$date": "2024-07-01T15:00:00.000Z"
+  },
+  "date_time_end": {
+    "$date": "2024-07-01T18:00:00.000Z"
+  },
+  "number_of_people": 4,
+  "additional_description": "",
+  "waiter_id": {
+    "$oid": "664203771c012251b6ed9966"
+  },
+  "restaurant_id": {
+    "$oid": "668657012cc0596da8c867b0"
+  },
+  "status": "confirmed",
+  "guest_has_arrived": true,
+  "optional_comment": "Doci cemo ponovo",
+  "optional_grade": 5,
+  "table_num": 1,
+  "guest_id": {
+    "$oid": "6641f9e41c012251b6ed995b"
+  }
+},
+{
+  "_id": {
+    "$oid": "6689e28ce0fdbe2353629324"
+  },
+  "date_time_start": {
+    "$date": "2024-07-22T20:00:00.000Z"
+  },
+  "date_time_end": {
+    "$date": "2024-07-16T16:00:00.000Z"
+  },
+  "number_of_people": 4,
+  "additional_description": "",
+  "waiter_id": {
+    "$oid": "664203771c012251b6ed9966"
+  },
+  "restaurant_id": {
+    "$oid": "668657012cc0596da8c867b0"
+  },
+  "status": "confirmed",
+  "guest_has_arrived": false,
+  "optional_comment": "",
+  "optional_grade": 0,
+  "table_num": 3,
+  "guest_id": {
+    "$oid": "6641f9e41c012251b6ed995b"
+  }
+},
+{
+  "_id": {
+    "$oid": "6689e33ee0fdbe235362932c"
+  },
+  "date_time_start": {
+    "$date": "2024-06-22T20:00:00.000Z"
+  },
+  "date_time_end": {
+    "$date": "2024-05-16T16:00:00.000Z"
+  },
+  "number_of_people": 4,
+  "additional_description": "",
+  "waiter_id": {
+    "$oid": "6689809052b5b2a7d9f7484c"
+  },
+  "restaurant_id": {
+    "$oid": "668990cbe0fdbe23536292cc"
+  },
+  "status": "confirmed",
+  "guest_has_arrived": true,
+  "optional_comment": "Sarma previse ljuta",
+  "optional_grade": 2,
+  "table_num": 3,
+  "guest_id": {
+    "$oid": "6641f9e41c012251b6ed995b"
+  }
+},
+{
+  "_id": {
+    "$oid": "6689e39cb73e7a82eea80f49"
+  },
+  "date_time_start": {
+    "$date": "2024-07-10T09:30:00.000Z"
+  },
+  "date_time_end": {
+    "$date": "2024-07-10T12:30:00.000Z"
+  },
+  "number_of_people": 4,
+  "additional_description": "",
+  "restaurant_id": {
+    "$oid": "668657012cc0596da8c867b0"
+  },
+  "guest_id": {
+    "$oid": "6641f9e41c012251b6ed995b"
+  },
+  "status": "confirmed",
+  "optional_comment": "",
+  "optional_grade": 0,
+  "table_num": 3,
+  "waiter_id": {
+    "$oid": "664203771c012251b6ed9966"
+  }
+},
+{
+  "_id": {
+    "$oid": "6689e3b4b73e7a82eea80f5a"
+  },
+  "date_time_start": {
+    "$date": "2024-07-07T00:10:00.000Z"
+  },
+  "date_time_end": {
+    "$date": "2024-07-07T03:10:00.000Z"
+  },
+  "number_of_people": 4,
+  "additional_description": "",
+  "restaurant_id": {
+    "$oid": "668657012cc0596da8c867b0"
+  },
+  "guest_id": {
+    "$oid": "6641f9e41c012251b6ed995b"
+  },
+  "status": "confirmed",
+  "optional_comment": "",
+  "optional_grade": 0,
+  "table_num": 1,
+  "waiter_id": {
+    "$oid": "664203771c012251b6ed9966"
+  }
+},
+{
+  "_id": {
+    "$oid": "6689e3cbb73e7a82eea80f6b"
+  },
+  "date_time_start": {
+    "$date": "2024-07-10T09:30:00.000Z"
+  },
+  "date_time_end": {
+    "$date": "2024-07-10T12:30:00.000Z"
+  },
+  "number_of_people": 2,
+  "additional_description": "",
+  "restaurant_id": {
+    "$oid": "668657012cc0596da8c867b0"
+  },
+  "guest_id": {
+    "$oid": "6641f9e41c012251b6ed995b"
+  },
+  "status": "pending",
+  "optional_comment": "",
+  "optional_grade": 0,
+  "table_num": 2,
+  "waiter_id": {
+    "$oid": "664203771c012251b6ed9966"
+  }
+}]

@@ -1,0 +1,142 @@
+
+<body style="background-color:rgba(14, 103, 187, 0.323);">
+  <div class="container">
+    <form>
+      <h2 class="text-center mb-4">Registracija konobara</h2>
+      <hr class="bg-primary">
+      <div class="row mb-3">
+        <div class="col">
+          <label for="ime" class="form-label">Ime:</label>
+          <input type="text" class="form-control" id="ime" name="ime" [(ngModel)]="name" required>
+        </div>
+        <div class="col">
+          <label for="prezime" class="form-label">Prezime:</label>
+          <input type="text" class="form-control" id="prezime" name="prezime" required [(ngModel)]="surname">
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col">
+          <label for="korime" class="form-label">Korisničko ime:</label>
+          <input type="text" class="form-control" id="korime" name="korime" required [(ngModel)]="username"
+            (input)="provera_username()">
+        </div>
+        <div class="col">
+          <label for="lozinka" class="form-label">Lozinka:</label>
+          <input type="password" class="form-control" id="lozinka" name="lozinka" required [(ngModel)]="password"
+            (input)="provera_lozinke()">
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col">
+          <label for="email" class="form-label">E-mail adresa:</label>
+          <input type="text" class="form-control" [(ngModel)]="email" id="email" (input)="provera_mail()" name="email"
+            required>
+        </div>
+        <div class="col">
+          <label for="pol" class="form-label">Pol:</label> <br>
+          <input type="radio" id="pol_m" class="form-check-input" name="pol" [(ngModel)]="gender" required value="M">
+          <label class="form-check-label" for="pol_m">M</label>
+          <input type="radio" id="pol_f" class="form-check-input" name="pol" [(ngModel)]="gender" required value="F">
+          <label class="form-check-label" for="pol_f">F</label>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col">
+          <label for="adresa" class="form-label">Adresa stanovanja:</label>
+          <input type="text" class="form-control" name="adresa" id="adresa" [(ngModel)]="address" required>
+        </div>
+        <div class="col">
+          <label for="telefon" class="form-label">Broj telefona<small>(format: 06XXXXXXXX)</small></label>
+          <input type="tel" class="form-control" id="telefon" name="phone" [(ngModel)]="phone" pattern="[06][0-9]{8}"
+            required>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col">
+          <label for="questionSelect">Izaberite sigurnosno pitanje:</label>
+          <select id="questionSelect" class="form-select" name="tajno pitanje"
+            [(ngModel)]="safety_question">
+            <option value="Kako Vam se zvao prvi ljubimac?">Kako Vam se zvao prvi ljubimac?</option>
+            <option value="Kako Vam se zove majka?">Kako Vam se zove majka?</option>
+            <option value="Kako Vam se zove najbolji prijatelj?">Kako Vam se zove najbolji prijatelj?</option>
+          </select>
+        </div>
+        <div class="col">
+          <label for="answerInput">Vaš odgovor:</label>
+          <input type="text" id="answerInput" class="form-control" name="answer" [(ngModel)]="safety_answer">
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col">
+          <label for="restaurant" class="form-label">Restoran u kojem konobar radi:</label>
+          <select id="restaurant" class="form-select" [(ngModel)]="restaurant" name="restaurant">
+            <option *ngFor="let r of allRestaurants" [value]="r._id">{{ r.name }}</option>
+          </select>
+        </div>
+        <div class="col">
+          <label for="prof_slika" class="form-label">Postavite profilnu sliku</label>
+          <input class="form-control" type="file" id="prof_slika" name="prof_slika" (change)="selectImage($event)"
+            accept=".png, .jpg">
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col" style="color:red">
+          <ng-container *ngIf="greska_load">
+            Doslo je do greske pri ucitavanju slike.<br>
+          </ng-container>
+          <ng-container *ngIf="!mail_pattern">
+            Unesite dobar mail.<br>
+          </ng-container>
+          <ng-container *ngIf="greska_velicina">
+            Slika ne zadovoljava dozvoljene dimenzije.(100px x 100px ili 300px x 300px)<br>
+          </ng-container>
+          <ng-container *ngIf="email_already_exists">
+            Nalog sa ovom email adresom vec postoji.<br>
+          </ng-container>
+          <ng-container *ngIf="!free_username">
+            Korisnicko ime je zauzeto.<br>
+          </ng-container>
+          <ng-container *ngIf="lozinka_ponovo">
+            Unesite ponovo lozinku.<br>
+          </ng-container>
+          <ng-container *ngIf="lozinka6">
+            Unesite lozinku koja ima vise od 6 karaktera.<br>
+          </ng-container>
+          <ng-container *ngIf="lozinka10">
+            Unesite lozinku koja ima manje od 10 karaktera.<br>
+          </ng-container>
+          <ng-container *ngIf="lozinka_jedno_veliko">
+            Unesite lozinku koja ima jedno veliko slovo.<br>
+          </ng-container>
+          <ng-container *ngIf="lozinka_tri_mala">
+            Unesite lozinku koja ima tri mala slova.<br>
+          </ng-container>
+          <ng-container *ngIf="lozinka_prvo_slovo">
+            Unesite lozinku koja pocinje slovom.<br>
+          </ng-container>
+          <ng-container *ngIf="lozinka_karakter">
+            Unesite lozinku koja ima najmanje jedan poseban karakter.<br>
+          </ng-container>
+          <ng-container *ngIf="lozinka_broj">
+            Unesite lozinku koja ima barem jedan broj.<br>
+          </ng-container>
+          <ng-container *ngIf="lozinka_prazna">
+            Polje lozinke ne sme ostati prazno.<br>
+          </ng-container>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col">
+          <button type="submit" class="btn btn-primary btn-block" (click)="registracija()"
+            [disabled]="!isFormValid()">Registracija</button>
+        </div>
+      </div>
+    </form>
+  </div>

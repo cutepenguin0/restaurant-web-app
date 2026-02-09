@@ -1,0 +1,18 @@
+body {
+  background-color: #f8f9fa;
+}
+.nav-link {
+  font-size: 1.2rem;
+}
+.table th, .table td {
+  vertical-align: middle;
+}
+.action-buttons button {
+  margin-right: 5px;
+}
+.delivery-time {
+  margin-top: 10px;
+}
+.nav-pills li a:hover{
+  background-color: #fcca4d79;
+}

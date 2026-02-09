@@ -1,0 +1,20 @@
+.container {
+  padding: 20px;
+}
+.form-check-input{
+ transform: scale(2);
+ margin: 20px;
+}
+.form-select{
+  font-size: medium;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color:rgba(252, 213, 37, 0.502) ;
+}

@@ -1,0 +1,26 @@
+
+<body>
+  <div class="login-container" >
+    <form>
+    <h2 class="text-center mb-4">Ulogujte se</h2>
+    <hr class="bg-primary">
+
+    <div class="form-group">
+        <label for="username">Korisničko ime:</label>
+        <input type="text" class="form-control" id="username" name="username" [(ngModel)]="username">
+    </div>
+
+    <div class="form-group">
+        <label for="pass">Lozinka:</label>
+        <input type="password" class="form-control" id="pass" name="pass" [(ngModel)]="password">
+        <p class="mt-3 text-center ">Zaboravili ste lozinku? Promenite Vašu lozinku <a [routerLink]="['/password-change']">ovde</a></p>
+    </div>
+
+    <button class="btn  btn-primary btn-block" (click)="login()">Ulogujte se</button>
+    </form>
+    <div class="mt-3 text-center" style="color:red">{{message}}</div>
+
+    <hr class="bg-primary">
+   <div class=" mt-3 text-center">Nemate profil? <a [routerLink]="['/guest-registration']">Registrujte se</a></div>
+
+</div>

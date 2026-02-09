@@ -1,0 +1,48 @@
+[{
+  "_id": {
+    "$oid": "668567a52cc0596da8c86774"
+  },
+  "kitchen": {
+    "x": 50,
+    "y": 50,
+    "width": 100,
+    "height": 70
+  },
+  "toilet": {
+    "x": 200,
+    "y": 50,
+    "width": 60,
+    "height": 30
+  },
+  "tables": [
+    {
+	"table_num": 1,
+      "x": 100,
+      "y": 150,
+      "radiusX": 30,
+      "radiusY": 20,
+      "maxPeople": 4
+    },
+    {"table_num": 2,
+      "x": 250,
+      "y": 150,
+      "radiusX": 30,
+      "radiusY": 20,
+      "maxPeople": 3
+    },
+    {"table_num": 3,
+      "x": 100,
+      "y": 200,
+      "radiusX": 30,
+      "radiusY": 20,
+      "maxPeople": 2
+    },
+	{"table_num": 4,
+      "x": 250,
+      "y": 200,
+      "radiusX": 30,
+      "radiusY": 20,
+      "maxPeople": 2
+    }
+  ]
+}]

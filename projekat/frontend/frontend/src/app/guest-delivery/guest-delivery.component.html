@@ -1,0 +1,87 @@
+<body>
+  <div class="container-fluid">
+    <div class="row flex-nowrap">
+      <div class="bg-dark col-auto col-md-4 col-lg-3 min-vh-100 d-flex flex-column justify-content-between">
+        <div class="bg-dark p-2">
+
+          <ul class="nav nav-pills flex-column mt-4">
+            <li class="nav-item">
+              <a routerLink="/guest-pocetna" class="nav-link text-white">
+                <i class="fa-solid fa-user gauge fa-lg"></i><span class="fs-4 ms-3 d-none d-sm-inline">Profil</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/guest-restaurants" class="nav-link text-white">
+                <i class="fa-solid fa-utensils fa-lg"></i><span class="fs-4 ms-3 d-none d-sm-inline">Restorani</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/guest-reservations" class="nav-link text-white">
+                <i class="fa-solid fa-folder fa-lg" aria-hidden="true"></i><span
+                  class="fs-4 ms-3 d-none d-sm-inline">Rezervacije</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/guest-delivery" class="nav-link text-white">
+                <i class=" fa-solid fa-car-side fa-lg"></i><span class="fs-4 ms-3 d-none d-sm-inline">Dostava
+                  hrane</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white">
+                <i class="fa-solid fa-person-walking fa-lg"></i>
+                <span class="fs-4 ms-3 d-none d-sm-inline" (click)="logout()">Izlogujte se</span>
+              </a>
+
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-12 col-md-8 col-lg-9">
+        <div class="container py-4">
+          <h2 class="mb-4">Trenutne Narudzbine</h2>
+          <table class="table table-bordered table-striped" style="text-align: center;">
+            <thead class="table-dark">
+              <tr>
+                <th scope="col">Restoran</th>
+                <th scope="col">Status</th>
+                <th scope="col">Vreme dostave</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let o of approvedOrders">
+                <td>{{ o.restaurant_id.name }} </td>
+                <td>Priprema se</td>
+                <td>{{ o.delivery_time }}</td>
+              </tr>
+              <tr *ngFor="let o of pendingOrders">
+                <td>{{ o.restaurant_id.name }} </td>
+                <td>Restoran jos uvek nije prihvatio narudzbinu</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+          <h2 class="mb-4">Arhiva narudzbina</h2>
+          <table class="table table-bordered table-striped" style="text-align: center;">
+            <thead class="table-dark">
+              <tr>
+                <th scope="col">Datum</th>
+                <th scope="col">Iznos</th>
+                <th scope="col">Restoran</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let o of finishedOrders">
+                <td>{{ o.date_time  | date:'dd.MM.yyyy'}} </td>
+                <td>{{o.total_price}}</td>
+                <td>{{ o.restaurant_id.name }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+

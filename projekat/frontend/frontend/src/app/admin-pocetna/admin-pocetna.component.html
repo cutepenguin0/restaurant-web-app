@@ -1,0 +1,159 @@
+
+<body style="background-color: rgba(14, 103, 187, 0.323);">
+
+  <div class="container">
+    <button class="btn btn-primary" (click)="logout()">Logout</button>
+    <h2>Pristigli zahtevi za registraciju:</h2>
+    <table class="table table-striped table-bordered text-center">
+      <thead>
+        <tr>
+          <th>Slika</th>
+          <th>Ime</th>
+          <th>Prezime</th>
+          <th>Korisnicko ime</th>
+          <th>Pol</th>
+          <th>Adresa</th>
+          <th>Broj telefona</th>
+          <th>Email</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let g of guestsForRegistration">
+          <td>
+            <img *ngIf="g.photo" [src]="'http://localhost:4000/profilnaSlika/' + g.photo"  class="small-image">
+            <img *ngIf="!g.photo && g.gender == 'M'" [src]="'http://localhost:4000/profilnaSlika/defaultImageM.jpg'"  class="small-image">
+            <img *ngIf="!g.photo && g.gender == 'F'" [src]="'http://localhost:4000/profilnaSlika/defaultImageF.jpg'"  class="small-image">
+          </td>
+          <td>{{g.name}}</td>
+          <td>{{g.surname}}</td>
+          <td>{{g.username}}</td>
+          <td>{{ g.gender }}</td>
+          <td>{{ g.address}}</td>
+          <td>{{ g.phone }}</td>
+          <td>{{ g.email }}</td>
+          <td>
+            <button  class="btn btn-success" (click)="actionGuest(g, 'approved')">Aktiviraj profil</button>
+            <button  class="btn btn-danger" (click)="actionGuest(g, 'denied')">Odbij profil</button>
+
+
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+  <div class="container">
+    <h2>Svi gosti:</h2>
+    <table class="table table-striped table-bordered text-center">
+      <thead>
+        <tr>
+          <th>Slika</th>
+          <th>Ime</th>
+          <th>Prezime</th>
+          <th>Korisnicko ime</th>
+          <th>Pol</th>
+          <th>Adresa</th>
+          <th>Broj telefona</th>
+          <th>Email</th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let g of allGuests" [ngClass]="{'deactivated-account': g.account_status == 'deactivated'}">
+          <td> <img *ngIf="g.photo" [src]="'http://localhost:4000/profilnaSlika/' + g.photo"  class="small-image">
+            <img *ngIf="g.photo=='' && g.gender =='M' " [src]="'http://localhost:4000/profilnaSlika/defaultImageM.jpg'"  class="small-image">
+            <img *ngIf="g.photo=='' && g.gender =='F' " [src]="'http://localhost:4000/profilnaSlika/defaultImageF.jpg'"  class="small-image" ></td>
+          <td>{{g.name}}</td>
+          <td>{{g.surname}}</td>
+          <td>{{g.username}}</td>
+          <td>{{ g.gender }}</td>
+          <td>{{ g.address}}</td>
+          <td>{{ g.phone }}</td>
+          <td>{{ g.email }}</td>
+          <td>
+            <button *ngIf="g.account_status == 'approved'" class="btn btn-warning mb-2" (click)="actionGuest(g, 'deactivated')">Obrisi profil</button> <br>
+            <button *ngIf="g.account_status == 'approved'" class="btn btn-danger mb-2" (click)="actionGuest(g, 'blocked')">Blokiraj profil</button> <br>
+            <button *ngIf="g.account_status == 'blocked'" class="btn btn-success mb-2" (click)="actionGuest(g, 'approved')">Aktiviraj profil</button>
+          </td>
+
+          <td>
+            <button *ngIf="g.account_status !='deactivated'" class="btn btn-primary" (click)="updateInfoGuest(g)">Izmeni profil</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="container">
+    <h2>Svi konobari:<button class="btn btn-secondary btn-lg btn-block"  [routerLink]="'admin-add-waiter'">
+      Dodaj Konobara
+  </button></h2>
+    <table class="table table-striped table-bordered text-center">
+      <thead>
+        <tr>
+          <th>Slika</th>
+          <th>Ime</th>
+          <th>Prezime</th>
+          <th>Korisnicko ime</th>
+          <th>Pol</th>
+          <th>Broj telefona</th>
+          <th>Email</th>
+          <th>Restoran u kojem radi:</th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let w of allWaiters" [ngClass]="{'deactivated-account':w.status === 'deactivated'}">
+          <td> <img *ngIf="w.photo" [src]="'http://localhost:4000/profilnaSlika/' + w.photo" class="small-image">
+            <img *ngIf="w.photo=='' && w.gender =='M' " [src]="'http://localhost:4000/profilnaSlika/defaultImageM.jpg'" class="small-image" >
+            <img *ngIf="w.photo=='' && w.gender =='F' " [src]="'http://localhost:4000/profilnaSlika/defaultImageF.jpg'"class="small-image" ></td>
+          <td>{{w.name}}</td>
+          <td>{{w.surname}}</td>
+          <td>{{w.username}}</td>
+          <td>{{ w.gender }}</td>
+          <td>{{ w.phone }}</td>
+          <td>{{ w.email }}</td>
+
+          <td>
+            <ng-container *ngFor="let r of allRestaurants">
+              <ng-container *ngIf="w.restaurant_id == r._id">{{r.name}}</ng-container>
+            </ng-container>
+          </td>
+          <td>
+            <button class="btn btn-warning" *ngIf="w.status !='deactivated'"  (click)="deleteWaiterAccount(w.username)">Obrisi profil</button>
+          </td>
+          <td>
+            <button class="btn btn-primary" *ngIf="w.status !='deactivated'" (click)="updateInfoWaiter(w)">Izmeni profil</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+
+  <div class="container">
+
+    <h2>Restorani:<button class=" btn btn-secondary  btn-lg btn-block" [routerLink]="'admin-add-restaurant'" >Dodaj restoran</button></h2>
+    <table class="table table-striped text-center table-bordered">
+      <thead>
+        <tr>
+          <th>Ime</th>
+          <th>Adresa</th>
+          <th>Tip restorana</th>
+        </tr>
+      </thead>
+    <tbody>
+      <tr *ngFor="let restaurant of allRestaurants">
+        <td>{{ restaurant.name }}</td>
+        <td>{{restaurant.address}}</td>
+        <td>{{restaurant.type}}</td>
+
+      </tr>
+    </tbody>
+    </table>
+  </div>
+
+
+  <script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha384-nvAa0+6Qg9clwYCGGPpDQLVpLNn0fRaROjHqs13t4Ggj3Ez50XnGQqc/r8MhnRDZ" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>

@@ -1,0 +1,144 @@
+<body style="background-color: rgba(241, 183, 24, 0.323);">
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col-md-6">
+        <button class="btn btn-primary mb-3" (click)="backToAllRestaurants()">Nazad na prikaz restorana</button>
+        <div class="card">
+          <div class="card-body">
+            <p class="card-text">
+              <label style="font-size: 40px;">{{restaurant.name}}</label><br>
+              Adresa: {{restaurant.address}}<br>
+              Tip restorana: {{restaurant.type}} <br>
+              Telefon : {{restaurant.phone}}
+            </p>
+            <!-- <u>
+              <h5>Radno vreme:</h5>
+            </u> -->
+            <!-- <div *ngFor="let h of restaurant.working_hours;let i=index;">
+
+              <div *ngIf="i ==1">Ponedeljak: {{h}}</div>
+              <div *ngIf="i ==2">Utorak: {{h}}</div>
+              <div *ngIf="i ==3">Sreda: {{h}}</div>
+              <div *ngIf="i ==4">Cetvrtak: {{h}}</div>
+              <div *ngIf="i ==5">Petak: {{h}}</div>
+              <div *ngIf="i ==6">Subota: {{h}}</div>
+            </div>
+            Nedelja: {{restaurant.working_hours[0]}} <br> -->
+            <u>
+              <h5>Komentari korisnika:</h5>
+            </u>
+            <div *ngFor="let r of reservationsForRestaurant">
+              <li><i>{{r.optional_comment}} ({{r.optional_grade}})</i> -  {{r.guest_id!.name }} {{r.guest_id!.surname }}</li>
+
+            </div>
+          </div>
+          <div class="card-footer text-center">
+          <button class="btn btn-primary" (click)="wantDeliveryFromRestaurant()">Naruci hranu</button>
+          <button class="btn btn-secondary" (click)="wantToReserveTable()">Rezervisi sto</button>
+        </div>
+        </div>
+      </div>
+      <div class="col-md-6" *ngIf="wantToReserve">
+        <br><br>
+        <div class="card">
+          <div class="card-header" style=" background-color: rgba(156, 130, 12, 0.774);">
+            <h5 class="card-title">Rezervacija</h5>
+          </div>
+          <div class="card-body">
+            <div class="form-group row">
+              <div class="col-md-4">
+                <label for="dateTime" class="form-label">Izaberite datum i vreme:</label>
+                <input type="date" id="date" name="date" [min]="getCurrentDate()" [(ngModel)]="dateForm" class="form-control">
+                <input type="time" id="time" name="time" [min]="getCurrentTime()" [(ngModel)]="timeForm" class="form-control">
+              </div>
+              <div class="col-md-2">
+                <label for="numPpl" class="form-label">Broj osoba:</label>
+                <input type="number" id="numPpl" [min]=1 [(ngModel)]="numberOfPeople" name="numPpl" class="form-control">
+              </div>
+            </div>
+          <div class="form-group-row">
+            <label  class="form-label" for="requ">Dodatni zahtevi:</label>
+            <input type="textarea" id="requ" [(ngModel)]="requests" name="requ" class="form-control">
+          </div>
+          </div>
+          <div class="card-footer text-center" style="background-color: rgba(156, 130, 12, 0.774);">
+            <button type="button" class="btn btn-primary" (click)="reserveTable()">Naručite</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+    <div class="row">
+      <div class="col-md-8" *ngIf="wantDel">
+        <table class="table table-hover">
+          <thead class="thead-light">
+            <tr>
+              <th>Naziv jela</th>
+              <th>Slika</th>
+              <th>Sastojci</th>
+              <th>Cena</th>
+              <th>Kolicina</th>
+              <th>Ubaci u korpu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let meal of restaurant.menu">
+              <td>{{ meal.food_name }}</td>
+              <td><img [src]="'assets/meals/' + meal.picture" [alt]="meal.food_name" style="max-width: 100px;"></td>
+              <td>
+                <ul>
+                  <li *ngFor="let ingredient of meal.ingredients">{{ ingredient }}</li>
+                </ul>
+              </td>
+              <td>{{ meal.price }}</td>
+              <td><input type="number" min="0" [(ngModel)]="meal.quantity"></td>
+              <td><button type="button" class="btn btn-success" (click)="putInBasketFood(meal)">Ubaci u korpu</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col-md-4" *ngIf="wantDel">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="card-title">Vaša korpa</h5>
+          </div>
+          <div class="card-body">
+            <table class="table table-hover">
+              <thead class="thead-light">
+                <tr>
+                  <th>Naziv jela</th>
+                  <th>Cena</th>
+                  <th>Količina</th>
+                  <th>Izmeni</th>
+                  <th>Obriši</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let o of order; let i = index">
+                  <td>{{ o.food_name }}</td>
+                  <td>{{ o.price }}</td>
+                  <td>
+                    <input type="number" class="form-control form-control-sm" [(ngModel)]="o.quantity" min="1">
+                  </td>
+                  <td>
+                    <button type="button" class="btn btn-success btn-sm" (click)="updateItem()">Izmeni</button>
+                  </td>
+                  <td>
+                    <button type="button" class="btn btn-danger btn-sm" (click)="deleteItem(i)">Obriši</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="mt-3">
+              <label class="font-weight-bold">Ukupna cena vaše porudžbine je: {{totalPrice}}</label>
+            </div>
+          </div>
+          <div class="card-footer text-right">
+            <button type="button" class="btn btn-primary" (click)="orderFood()">Naručite</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>

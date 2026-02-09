@@ -1,0 +1,10 @@
+.container {
+  padding: 20px;
+}
+.form-check-input{
+ transform: scale(2);
+ margin: 20px;
+}
+.form-select{
+  font-size: medium;
+}

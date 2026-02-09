@@ -1,0 +1,41 @@
+<body style="background-color:rgba(241, 183, 24, 0.323) ;">
+  <div class="container text-center">
+    <br><br>
+    <button class="btn btn-primary"(click)="goBack()">Nazad na glavnu stranu</button>
+    <br><br><br><br>
+
+      <canvas #myCanvas style="background-color: white;" (click)="onCanvasClick($event)"></canvas>
+    <br>
+
+    <div class="row justify-content-center">
+      <div class="col-md-5 mb-3">
+        <label for="selectedTable" class="form-label">Izaberite sto:</label>
+        <select class="form-select" name="selectedTable" id="selectedTable" title="Sto" [(ngModel)]="selectedTable">
+          <option *ngFor="let table of freeTablesNum" [ngValue]="table">
+            Broj stola: {{ table.table_number }}. Broj ljudi: {{ table.capacity }}
+          </option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-5">
+        <button class="btn btn-secondary w-100" (click)="selectTable(selectedTable)">Izaberi sto</button>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col" style="color:red; " class="text-center">
+      {{message}}
+      </div>
+    </div>
+    <br>
+    <div class="row justify-content-center">
+      <div class="col-md-5">
+        <button class="btn btn-secondary w-100" (click)="confirmReservation()">Odobri rezervaciju</button>
+      </div>
+    </div>
+  </div>
+</body>
+

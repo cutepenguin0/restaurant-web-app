@@ -1,0 +1,112 @@
+<body>
+  <div class="container-fluid">
+    <div class="row flex-nowrap">
+      <div class="bg-dark col-auto col-md-4 col-lg-3 min-vh-100 d-flex flex-column justify-content-between">
+        <div class="bg-dark p-2">
+
+          <ul class="nav nav-pills flex-column mt-4">
+            <li class="nav-item">
+              <a routerLink="/guest-pocetna" class="nav-link text-white">
+                <i class="fa-solid fa-user gauge fa-lg"></i><span class="fs-4 ms-3 d-none d-sm-inline">Profil</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/guest-restaurants" class="nav-link text-white">
+                <i class="fa-solid fa-utensils fa-lg"></i><span class="fs-4 ms-3 d-none d-sm-inline">Restorani</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/guest-reservations" class="nav-link text-white">
+                <i class="fa-solid fa-folder fa-lg" aria-hidden="true"></i><span
+                  class="fs-4 ms-3 d-none d-sm-inline">Rezervacije</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/guest-delivery" class="nav-link text-white">
+                <i class=" fa-solid fa-car-side fa-lg"></i><span class="fs-4 ms-3 d-none d-sm-inline">Dostava
+                  hrane</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white">
+                <i class="fa-solid fa-person-walking fa-lg"></i>
+                <span class="fs-4 ms-3 d-none d-sm-inline" (click)="logout()">Izlogujte se</span>
+              </a>
+
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div class="container-fluid">
+          <form>
+            <div class="row mb-3">
+              <div class="col-md-4">
+                <label for="search1" class="form-label">Pretraga restorana po imenu:</label>
+                <input type="text" class="form-control" id="search1" placeholder="Search" name="pretraga" [(ngModel)]="searchParam1">
+              </div>
+              <div class="col-md-4">
+                <label for="search2" class="form-label">Pretraga restorana po adresi:</label>
+                <input type="text" class="form-control" id="search2" placeholder="Search" name="pretraga2" [(ngModel)]="searchParam2">
+              </div>
+              <div class="col-md-4">
+                <label for="search3" class="form-label">Pretraga restorana po tipu:</label>
+                <input type="text" class="form-control" id="search3" placeholder="Search" name="pretraga3" [(ngModel)]="searchParam3">
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12">
+                <button class="btn btn-primary" type="button" (click)="search()">Search</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="row mt-3">
+            <div class="col">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th scope="col" (click)="sort('name')">Ime restorana  <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                      height="16"
+                      viewBox="0 0 320 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                      <path
+                        d="M137.4 41.4c12.5-12.5 32.8-12.5 45.3 0l128 128c9.2 9.2 11.9 22.9 6.9 34.9s-16.6 19.8-29.6 19.8H32c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9l128-128zm0 429.3l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8H288c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128c-12.5 12.5-32.8 12.5-45.3 0z" />
+                    </svg></th>
+                    <th scope="col" (click)="sort('address')">Adresa  <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                      height="16"
+                      viewBox="0 0 320 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                      <path
+                        d="M137.4 41.4c12.5-12.5 32.8-12.5 45.3 0l128 128c9.2 9.2 11.9 22.9 6.9 34.9s-16.6 19.8-29.6 19.8H32c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9l128-128zm0 429.3l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8H288c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128c-12.5 12.5-32.8 12.5-45.3 0z" />
+                    </svg></th>
+                    <th scope="col" (click)="sort('type')">Tip restorana  <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                      height="16"
+                      viewBox="0 0 320 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                      <path
+                        d="M137.4 41.4c12.5-12.5 32.8-12.5 45.3 0l128 128c9.2 9.2 11.9 22.9 6.9 34.9s-16.6 19.8-29.6 19.8H32c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9l128-128zm0 429.3l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8H288c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128c-12.5 12.5-32.8 12.5-45.3 0z" />
+                    </svg></th>
+                    <th scope="col">Konobari</th>
+                    <th scope="col">Ocena restorana</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let restaurant of filterRestaurants; let i = index">
+                    <td><a [routerLink]="['/restaurant-details']" (click)="displayRestaurant(restaurant)">{{ restaurant.name }}</a></td>
+                    <td>{{ restaurant.address }}</td>
+                    <td>{{ restaurant.type }}</td>
+                    <td>
+                      <span *ngFor="let w of restaurant.waiters_username">{{ w.name }} {{ w.surname }}<br></span>
+                    </td>
+                    <td>
+                      <div *ngFor="let starClass of restaurant.starArray" [class]="starClass" style="color: rgb(255, 162, 0)"></div>
+                      <div *ngIf="restaurant.average_grade != null">({{ restaurant.average_grade | number: '1.0-2' }})</div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>

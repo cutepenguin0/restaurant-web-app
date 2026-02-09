@@ -1,0 +1,6 @@
+.footer {
+  flex-shrink: 0;
+  background-color: rgba(252, 213, 37, 0.502);
+  text-align: center;
+  padding: 1rem 0;
+}

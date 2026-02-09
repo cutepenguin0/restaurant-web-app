@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap demo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-fluid">
+      <div class="row flex-nowrap">
+        <div class="bg-dark col-auto col-md-4 col-lg-3 min-vh-100 d-flex flex-column justify-content-between">
+          <div class="bg-dark p-2">
+
+            <ul class="nav nav-pills flex-column mt-4">
+              <li class="nav-item">
+                <a routerLink="/guest-pocetna" class="nav-link text-white">
+                  <i class="fa-solid fa-user gauge fa-lg"></i><span class="fs-4 ms-3 d-none d-sm-inline">Profil</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a routerLink="/guest-restaurants" class="nav-link text-white">
+                  <i class="fa-solid fa-utensils fa-lg"></i><span class="fs-4 ms-3 d-none d-sm-inline">Restorani</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a routerLink="/guest-reservations" class="nav-link text-white">
+                  <i class="fa-solid fa-folder fa-lg" aria-hidden="true"></i><span
+                    class="fs-4 ms-3 d-none d-sm-inline">Rezervacije</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a routerLink="/guest-delivery" class="nav-link text-white">
+                  <i class=" fa-solid fa-car-side fa-lg"></i><span class="fs-4 ms-3 d-none d-sm-inline">Dostava
+                    hrane</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white">
+                  <i class="fa-solid fa-person-walking fa-lg"></i>
+                  <span class="fs-4 ms-3 d-none d-sm-inline" (click)="logout()">Izlogujte se</span>
+                </a>
+
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-12 col-md-8 col-lg-9">
+          <div class="container">
+            <h2>Osnovni podaci o korisniku:</h2>
+
+            <div class="row mt-4">
+              <div class="col-md-2">
+                <img *ngIf="user.photo" [src]="'http://localhost:4000/profilnaSlika/' + user.photo" class="img-fluid "
+                  style="max-width: 100%;">
+                <img *ngIf="user.photo=='' && user.gender =='M'"
+                  src="http://localhost:4000/profilnaSlika/defaultImageM.jpg" class="img-fluid "
+                  style="max-width: 100%;">
+                <img *ngIf="user.photo=='' && user.gender =='F'"
+                  src="http://localhost:4000/profilnaSlika/defaultImageF.jpg" class="img-fluid "
+                  style="max-width: 100%;">
+              </div>
+              <div class="col-md-8">
+                <h2>{{user.name}} {{user.surname}} <a routerLink="/guest-update-info"
+                    style="font-style: italic; text-decoration-line: underline; font-size: small;">(Ažuriraj
+                    podatke)</a></h2>
+                <p><strong>Vaša email adresa:</strong> {{user.email}}</p>
+                <p><strong>Adresa stanovanja:</strong> {{user.address}}</p>
+                <p><strong>Kontakt telefon:</strong> {{user.phone}}</p>
+                <p><strong>Broj kreditne kartice:</strong> {{user.card_number}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>

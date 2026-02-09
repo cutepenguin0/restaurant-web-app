@@ -1,0 +1,182 @@
+[{
+  "_id": {
+    "$oid": "6686457b1fdf5d81f8e00d16"
+  },
+  "restaurant_id": {
+    "$oid": "668657012cc0596da8c867b0"
+  },
+  "guest_id": {
+    "$oid": "6641f9e41c012251b6ed995b"
+  },
+  "date_time": {
+    "$date": "2024-07-04T08:47:23.803Z"
+  },
+  "order_status": "approved",
+  "total_price": 1000,
+  "basket": [
+    {
+      "food_name": "Kineska sa piletinom",
+      "price": 500,
+      "quantity": 2
+    }
+  ],
+  "delivery_time": "09:07 - 9:17"
+},
+{
+  "_id": {
+    "$oid": "66866e86161a48cde62d19c1"
+  },
+  "restaurant_id": {
+    "$oid": "668657012cc0596da8c867b0"
+  },
+  "guest_id": {
+    "$oid": "6641f9e41c012251b6ed995b"
+  },
+  "date_time": {
+    "$date": "2024-07-04T10:42:30.611Z"
+  },
+  "order_status": "approved",
+  "total_price": 900,
+  "basket": [
+    {
+      "food_name": "Prolecne rolnice",
+      "price": 400,
+      "quantity": 1
+    },
+    {
+      "food_name": "Kineska sa piletinom",
+      "price": 500,
+      "quantity": 1
+    }
+  ],
+  "delivery_time": "16:02 - 16:32"
+},
+{
+  "_id": {
+    "$oid": "6689946140fb48bdc3aa136e"
+  },
+  "restaurant_id": {
+    "$oid": "66899046e0fdbe23536292cb"
+  },
+  "guest_id": {
+    "$oid": "6641f9e41c012251b6ed995b"
+  },
+  "date_time": {
+    "$date": "2024-07-06T19:00:49.391Z"
+  },
+  "order_status": "approved",
+  "total_price": 700,
+  "basket": [
+    {
+      "food_name": "maki rolnice",
+      "price": 700,
+      "quantity": 1
+    }
+  ],
+  "delivery_time": "21:20 - 21:30"
+},
+{
+  "_id": {
+    "$oid": "6689c9bdb73e7a82eea80bed"
+  },
+  "restaurant_id": {
+    "$oid": "66899046e0fdbe23536292cb"
+  },
+  "guest_id": {
+    "$oid": "6689c51c67b64f8d962c8480"
+  },
+  "date_time": {
+    "$date": "2024-07-06T22:48:29.496Z"
+  },
+  "order_status": "approved",
+  "total_price": 8400,
+  "basket": [
+    {
+      "food_name": "maki rolnice",
+      "price": 700,
+      "quantity": 2
+    },
+    {
+      "food_name": "prolecne rolnice",
+      "price": 700,
+      "quantity": 10
+    }
+  ],
+  "delivery_time": "1:38 - 1:48"
+},
+{
+  "_id": {
+    "$oid": "6689cbf7e0fdbe2353629310"
+  },
+  "restaurant_id": {
+    "$oid": "66899046e0fdbe23536292cb"
+  },
+  "guest_id": {
+    "$oid": "6689c51c67b64f8d962c8480"
+  },
+  "date_time": {
+    "$date": "2024-07-02T22:48:29.496Z"
+  },
+  "order_status": "approved",
+  "total_price": 8400,
+  "basket": [
+    {
+      "food_name": "maki rolnice",
+      "price": 700,
+      "quantity": 2
+    },
+    {
+      "food_name": "prolecne rolnice",
+      "price": 700,
+      "quantity": 10
+    }
+  ],
+  "delivery_time": "1:38 - 1:48"
+},
+{
+  "_id": {
+    "$oid": "6689e2b8e0fdbe2353629326"
+  },
+  "restaurant_id": {
+    "$oid": "668657012cc0596da8c867b0"
+  },
+  "guest_id": {
+    "$oid": "6641f9e41c012251b6ed995b"
+  },
+  "date_time": {
+    "$date": "2024-07-07T08:47:23.803Z"
+  },
+  "order_status": "pending",
+  "total_price": 1000,
+  "basket": [
+    {
+      "food_name": "Kineska sa piletinom",
+      "price": 500,
+      "quantity": 2
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "6689e2e8e0fdbe2353629327"
+  },
+  "restaurant_id": {
+    "$oid": "66899046e0fdbe23536292cb"
+  },
+  "guest_id": {
+    "$oid": "6641f9e41c012251b6ed995b"
+  },
+  "date_time": {
+    "$date": "2024-07-07T19:00:49.391Z"
+  },
+  "order_status": "approved",
+  "total_price": 700,
+  "basket": [
+    {
+      "food_name": "maki rolnice",
+      "price": 700,
+      "quantity": 1
+    }
+  ],
+  "delivery_time": "19:10 - 19:20"
+}]
